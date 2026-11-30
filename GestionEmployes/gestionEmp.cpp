@@ -9,6 +9,15 @@ struct SDates
 
 };
 
+struct SEmployes 
+{
+	char nom [20];
+	char prenom[20];
+	SDates dateEmbauche;
+	SDates datePriseDeFonction;
+
+};
+
 int main() {
 	cout << "Gestion Employes" << endl;
 
