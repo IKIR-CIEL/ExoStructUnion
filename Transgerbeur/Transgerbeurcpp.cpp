@@ -1,14 +1,7 @@
 #include <iostream>
+#include <cstring> 
 using namespace std;
 
-
-struct SCasier
-{
-	int px, py;
-	EEtat etat;
-	UContenu contenu;
-
-};
 
 struct SPalette
 {
@@ -28,12 +21,23 @@ union UContenu
 	SPalette paletteCasier;
 	SRouleau rouleauCasier;
 };
+
+
 enum EEtat
 {
 	vide,
 	palette,
 	rouleau
 };
+
+struct SCasier
+{
+	int px, py;
+	EEtat etat;
+	UContenu contenu;
+
+};
+
 
 // Pour la comparaison de taille
 struct SContenu
@@ -44,12 +48,13 @@ struct SContenu
 
 
 
+
 int main() {
 	cout << "Transgerbeur" << endl;
-	SRouleau ro1 = { 10.5, 552 };
+	SRouleau ro1 = { 10.5, 552};
 
 	SPalette pa1;
-	pa1.poids = 101.2;
+	pa1.poids = 101;
 	strcpy_s(pa1.reference, "ref1");
 
 	EEtat etatC1 = EEtat::vide;
@@ -63,9 +68,22 @@ int main() {
 	c1.py = 3;
 
 	c1.contenu.rouleauCasier.num_ser = 322;
-	SCasier c2 = { 2, 3, palette, {20.5, "ref2"} };
+	SCasier c2 = { 2, 3, palette, {20, "ref2"} };
 
 	SCasier tabCasier[9];
+	tabCasier[0] = c1;
+	tabCasier[2] = c2;
+
+
+	cout << "Taille char : " << sizeof(char) << endl;
+	cout << "Taille int : " << sizeof(int) << endl;
+	cout << "Taille float : " << sizeof(float) << endl;
+	cout << "Taille SPalette: " << sizeof(SPalette) <<  endl;
+	cout << "Taille SRouleau: " << sizeof(SRouleau) << endl;
+	cout << "Taille Union Contenu : " << sizeof(UContenu) << endl;
+	cout << "Taille SContenu : " << sizeof(SContenu) << endl;
+	cout << "Taille SCasier : " << sizeof(SCasier)  << endl;
+	cout << "Taille tabCasier : " << sizeof(tabCasier)  << endl;
 
 }
 
