@@ -21,4 +21,6 @@ struct SEmployes
 int main() {
 	cout << "Gestion Employes" << endl;
 
+	SEmployes{ "SOILIHI", "Hairat", {7,1,2028 }, {8, 1, 2028} };
+
 }
