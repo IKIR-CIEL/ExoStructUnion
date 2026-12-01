@@ -30,6 +30,14 @@ void saisirEmployes(SEmployes& emp)
 	cin >> emp.datePriseDeFonction.jour >> emp.datePriseDeFonction.mois>> emp.datePriseDeFonction.annee;
 
 }
+void afficherEmployes(SEmployes emp)
+{
+	cout << "\n--- Informations de l'employe ---" << endl;
+	cout << "Nom : " << emp.nom << endl;
+	cout << "Prenom : " << emp.prenom << endl;
+	cout << "Date d'embauche : " << emp.dateEmbauche.jour << "/" << emp.dateEmbauche.mois << "/" << emp.dateEmbauche.annee << endl;
+	cout << "Date de prise de fonction : " << emp.datePriseDeFonction.jour << "/" << emp.datePriseDeFonction.mois << "/" << emp.datePriseDeFonction.annee << endl;
+}
 
 int main() {
 	cout << "Gestion Employes" << endl;
